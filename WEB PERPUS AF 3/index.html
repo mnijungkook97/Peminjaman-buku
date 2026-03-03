@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLib - Perpustakaan Digital Masa Kini</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="light-mode">
+    <!-- Landing Page -->
+    <div id="landing-page" class="page active">
+        <canvas id="particle-canvas"></canvas>
+        <div class="carousel-container">
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80" alt="Perpustakaan">
+                <div class="slide-caption">Selamat Datang di GLib</div>
+            </div>
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80" alt="Rak Buku">
+                <div class="slide-caption">Ribuan Buku Tersedia</div>
+            </div>
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80" alt="Membaca">
+                <div class="slide-caption">Baca Kapan Saja, Di Mana Saja</div>
+            </div>
+        </div>
+
+        <div class="login-card">
+            <div class="login-card-inner">
+                <div class="logo">
+                    <i class="fas fa-book-open"></i>
+                    <h2>GLib</h2>
+                </div>
+                <p class="tagline">Perpustakaan Digital Masa Kini</p>
+                <div class="button-group">
+                    <button id="btn-login-admin" class="btn-login admin"><i class="fas fa-user-tie"></i> Login Admin</button>
+                    <button id="btn-login-anggota" class="btn-login anggota"><i class="fas fa-user-graduate"></i> Login Anggota</button>
+                </div>
+                <p class="register-link">Belum punya akun? <a href="#" id="show-register">Daftar di sini</a></p>
+            </div>
+        </div>
+
+        <button id="theme-toggle" class="theme-toggle-btn"><i class="fas fa-moon"></i></button>
+    </div>
+
+    <!-- Modal Login & Register -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-modal">&times;</span>
+            <div id="login-form" class="auth-form active">
+                <h3 id="login-title">Login Admin</h3>
+                <form id="form-login">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="login-username" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Masuk</button>
+                    <p class="switch-auth">Belum punya akun? <a href="#" id="switch-to-register">Daftar</a></p>
+                </form>
+            </div>
+            <div id="register-form" class="auth-form">
+                <h3>Daftar Akun</h3>
+                <form id="form-register">
+                    <div class="form-group">
+                        <label>Nama Lengkap</label>
+                        <input type="text" id="reg-nama" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="reg-username" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="reg-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="reg-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Role</label>
+                        <select id="reg-role">
+                            <option value="anggota">Anggota</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-submit">Daftar</button>
+                    <p class="switch-auth">Sudah punya akun? <a href="#" id="switch-to-login">Login</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Admin -->
+    <div id="dashboard-admin" class="page">
+        <div class="dashboard-header">
+            <div class="header-left">
+                <h1><i class="fas fa-tachometer-alt"></i> Dashboard Admin - GLib</h1>
+            </div>
+            <div class="header-right">
+                <button id="theme-toggle-admin" class="theme-toggle-btn small"><i class="fas fa-moon"></i></button>
+                <div class="user-profile">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="admin-name">Admin</span>
+                </div>
+                <button id="btn-logout-admin" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+        <div class="dashboard-container">
+            <div class="sidebar">
+                <ul>
+                    <li class="menu-item active" data-target="beranda-admin"><i class="fas fa-home"></i> Beranda</li>
+                    <li class="menu-item" data-target="kelola-anggota"><i class="fas fa-users"></i> Kelola Anggota</li>
+                    <li class="menu-item" data-target="kelola-buku"><i class="fas fa-book"></i> Kelola Buku</li>
+                    <li class="menu-item" data-target="transaksi"><i class="fas fa-exchange-alt"></i> Transaksi</li>
+                    <li class="menu-item" data-target="denda"><i class="fas fa-coins"></i> Denda</li>
+                </ul>
+            </div>
+            <div class="content">
+                <div class="breadcrumb">
+                    <span id="bc-admin-home">Admin</span> <span id="bc-current">Beranda</span>
+                    <button class="btn-back" id="back-admin"><i class="fas fa-arrow-left"></i> Kembali</button>
+                </div>
+                <!-- Beranda Admin -->
+                <div id="beranda-admin" class="content-section active">
+                    <h2>Ringkasan Statistik</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-book"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="total-buku">0</span>
+                                <span class="stat-label">Buku</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-users"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="total-anggota">0</span>
+                                <span class="stat-label">Anggota</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-hand-holding"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="transaksi-aktif">0</span>
+                                <span class="stat-label">Transaksi Aktif</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-coins"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="total-denda">0</span>
+                                <span class="stat-label">Total Denda</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Aktivitas Bulanan</h3>
+                        <div class="chart-bars">
+                            <div class="bar" style="height: 120px;"><span>Jan</span></div>
+                            <div class="bar" style="height: 180px;"><span>Feb</span></div>
+                            <div class="bar" style="height: 150px;"><span>Mar</span></div>
+                            <div class="bar" style="height: 200px;"><span>Apr</span></div>
+                            <div class="bar" style="height: 170px;"><span>Mei</span></div>
+                            <div class="bar" style="height: 220px;"><span>Jun</span></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Kelola Anggota -->
+                <div id="kelola-anggota" class="content-section">
+                    <div class="section-header">
+                        <h2>Daftar Anggota</h2>
+                        <button class="btn-tambah" id="tambah-anggota"><i class="fas fa-plus"></i> Tambah Anggota</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="table-anggota" class="modern-table">
+                            <thead>
+                                <tr><th>ID</th><th>Nama</th><th>Username</th><th>Email</th><th>Aksi</th></tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- Kelola Buku -->
+                <div id="kelola-buku" class="content-section">
+                    <div class="section-header">
+                        <h2>Daftar Buku</h2>
+                        <button class="btn-tambah" id="tambah-buku"><i class="fas fa-plus"></i> Tambah Buku</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="table-buku" class="modern-table">
+                            <thead>
+                                <tr><th>ID</th><th>Cover</th><th>Judul</th><th>Pengarang</th><th>Penerbit</th><th>Tahun</th><th>Stok</th><th>Aksi</th></tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- Transaksi -->
+                <div id="transaksi" class="content-section">
+                    <div class="section-header">
+                        <h2>Daftar Transaksi</h2>
+                        <button class="btn-tambah" id="tambah-transaksi"><i class="fas fa-plus"></i> Tambah Transaksi</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="table-transaksi" class="modern-table">
+                            <thead>
+                                <tr><th>ID</th><th>Peminjam</th><th>Buku</th><th>Tgl Pinjam</th><th>Tenggat</th><th>Status</th><th>Aksi</th></tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- Denda -->
+                <div id="denda" class="content-section">
+                    <div class="section-header">
+                        <h2>Daftar Denda</h2>
+                        <button class="btn-tambah" id="hitung-denda"><i class="fas fa-calculator"></i> Hitung Denda Otomatis</button>
+                        <button class="btn-tambah" id="tambah-denda"><i class="fas fa-plus"></i> Tambah Denda Manual</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="table-denda" class="modern-table">
+                            <thead>
+                                <tr><th>ID</th><th>Anggota</th><th>Buku</th><th>Jumlah Denda</th><th>Status</th><th>Aksi</th></tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Anggota -->
+    <div id="dashboard-anggota" class="page">
+        <div class="dashboard-header">
+            <div class="header-left">
+                <h1><i class="fas fa-user-graduate"></i> Dashboard Anggota - GLib</h1>
+            </div>
+            <div class="header-right">
+                <button id="theme-toggle-anggota" class="theme-toggle-btn small"><i class="fas fa-moon"></i></button>
+                <div class="user-profile">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="anggota-name">Anggota</span>
+                </div>
+                <button id="btn-logout-anggota" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+        <div class="anggota-container">
+            <div class="anggota-nav">
+                <button class="nav-anggota active" data-target="katalog"><i class="fas fa-book-open"></i> Katalog</button>
+                <button class="nav-anggota" data-target="peminjaman-saya"><i class="fas fa-hand-holding"></i> Peminjaman Saya</button>
+                <button class="nav-anggota" data-target="riwayat"><i class="fas fa-history"></i> Riwayat</button>
+                <button class="nav-anggota" data-target="denda-saya"><i class="fas fa-coins"></i> Denda Saya</button>
+                <button class="btn-back" id="back-anggota"><i class="fas fa-arrow-left"></i> Kembali</button>
+            </div>
+            <div id="katalog" class="anggota-section active">
+                <div class="katalog-header">
+                    <h2>Katalog Buku</h2>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-buku" placeholder="Cari judul atau pengarang...">
+                    </div>
+                </div>
+                <div class="popular-section">
+                    <h3><i class="fas fa-fire"></i> Buku Populer</h3>
+                    <div class="popular-grid" id="popular-books"></div>
+                </div>
+                <h3>Semua Buku</h3>
+                <div class="grid-buku" id="grid-buku"></div>
+            </div>
+            <div id="peminjaman-saya" class="anggota-section">
+                <h2>Buku yang Sedang Dipinjam</h2>
+                <div class="list-peminjaman" id="list-peminjaman"></div>
+            </div>
+            <div id="riwayat" class="anggota-section">
+                <h2>Riwayat Peminjaman</h2>
+                <div class="list-riwayat" id="list-riwayat"></div>
+            </div>
+            <div id="denda-saya" class="anggota-section">
+                <h2>Daftar Denda Saya</h2>
+                <div class="table-responsive">
+                    <table id="table-denda-anggota" class="modern-table">
+                        <thead>
+                            <tr><th>ID</th><th>Buku</th><th>Jumlah Denda</th><th>Status</th><th>Tanggal</th></tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="detail-buku-modal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-modal">&times;</span>
+            <div id="detail-buku-content"></div>
+        </div>
+    </div>
+
+    <div id="form-modal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-modal">&times;</span>
+            <div id="form-content"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
